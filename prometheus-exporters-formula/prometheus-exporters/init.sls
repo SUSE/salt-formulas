@@ -92,6 +92,8 @@ node_exporter:
   {% endif %}
   pkg.installed:
     - name: {{ exporters.node_exporter_package }}
+
+node_exporter_config:
   file.managed:
     - name: {{ exporters.node_exporter_service_config }}
     - source: {{ 'salt://prometheus-exporters/files/node-exporter-config.' ~ salt['grains.get']('os_family') }}
@@ -114,7 +116,7 @@ node_exporter_service:
     - name: {{ exporters.node_exporter_service }}
     - enable: True
     - require:
-      - file: node_exporter
+      - file: node_exporter_config
 {% else %}
   service.dead:
     - name: {{ exporters.node_exporter_service }}
