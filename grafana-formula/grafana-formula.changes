@@ -1,3 +1,5 @@
+  * Fix server templating variable regex
+
 -------------------------------------------------------------------
 Sun Jul 05 11:44:38 UTC 2026 - Abid Mehmood <amehmood@suse.de>
 
