@@ -1,5 +1,13 @@
+{% set certificate_file = salt['pillar.get']('prometheus:tls:server_certificate', {}) %}
+{% set key_file = salt['pillar.get']('prometheus:tls:server_key', {}) %}
+{% if certificate_file and key_file %}
 tls_server_config:
-  cert_file: {{ salt['pillar.get']('prometheus:tls:server_certificate') }}
-  key_file: {{ salt['pillar.get']('prometheus:tls:server_key') }}
+  cert_file: {{ certificate_file }}
+  key_file: {{ key_file }}
+{% endif %}
+{% set username = salt['pillar.get']('prometheus:tls:username', {}) %}
+{% set password = salt['pillar.get']('prometheus:tls:password', {}) %}
+{% if username and password %}
 basic_auth_users:
-  {{ salt['pillar.get']('prometheus:tls:username') }}: {{ salt['pillar.get']('prometheus:tls:password') }}
+  {{ username }}: {{ password }}
+{% endif %}
