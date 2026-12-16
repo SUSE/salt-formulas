@@ -1,3 +1,7 @@
+-------------------------------------------------------------------
+Wed Dec 16 09:19:03 UTC 2026 - Witek Bedyk <witold.bedyk@suse.com>
+
+- Version 5.2.4
   * Fix server templating variable regex
   * Fix updating Prometheus datasource settings during provisioning
     (bcs#1250682)
